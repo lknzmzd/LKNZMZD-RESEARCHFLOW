@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResearchFlow — Your personal research library | LKNZMZD</title>
+<meta name="description" content="Collect papers, annotate passages, and create bibliographies in your browser. Open your web library or use the ResearchFlow Chrome extension.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css">
+<link rel="preload" href="assets/reading.webp" as="image">
+<script defer src="library/core.js"></script><script defer src="library/visual.js"></script><script defer src="site.js"></script>
+</head><body>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><img src="assets/mark.svg" width="40" height="40" alt="">ResearchFlow</a>
+  <nav id="nav" aria-label="Main"><a href="#tools">Workspace</a><a href="#citations">Citation builder</a><a href="guide/">Guides</a>
+    <a class="git" href="https://github.com/lknzmzd/LKNZMZD-RESEARCHFLOW" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span>GitHub</a>
+  </nav>
+  <a class="btn outline" href="library/" data-rf-launch="library"><span data-icon="library"></span>Open library</a>
+  <button class="mobile" id="toggle" aria-expanded="false" aria-label="Toggle menu" aria-controls="nav"><span data-icon="menu"></span></button>
+</div></header>
+<main>
+<section class="hero wrap">
+  <div class="intro">
+    <p class="eyebrow"><span></span>LKNZMZD ResearchFlow</p>
+    <h1>Your research,<br><em>in one place.</em></h1>
+    <p class="lead">Save papers, annotate quotes, and build bibliographies in a library that stays in your browser.</p>
+    <div class="buttons"><a class="btn primary" href="downloads/ResearchFlow-Chrome.zip" id="download" download><span data-icon="chrome"></span>Download for Chrome</a>
+    <a class="btn" href="demo/"><span data-icon="play"></span>Try live demo</a></div>
+    <div class="hint"><span data-icon="lock"></span>No account needed <i></i> <a href="guide/#install">Installation guide</a></div>
+  </div>
+  <div class="art"><img src="assets/reading.webp" width="1536" height="1024" fetchpriority="high" alt="An open book unfolds into a mountain landscape with a reader beneath a pine tree."></div>
+</section>
+<section class="tools" id="tools">
+  <div class="wrap">
+    <div class="row heading"><h2>Quick actions</h2><span class="mode"><span data-icon="website"></span><span data-rf-mode>Web library</span></span></div>
+    <div class="actions">
+      <a href="library/?open=add" data-rf-launch="add"><span class="violet" data-icon="paperPlus"></span><h3>Add a source</h3><p>Save a paper, link, or PDF.</p></a>
+      <a href="library/?open=project" data-rf-launch="project"><span class="amber" data-icon="folder"></span><h3>New project</h3><p>Group sources by topic.</p></a>
+      <a href="library/?open=bib" data-rf-launch="bib"><span class="teal" data-icon="quote"></span><h3>Bibliography</h3><p>Cite your saved sources.</p></a>
+      <a href="guide/#second-brain" data-rf-launch="brain"><span class="rose" data-icon="brain"></span><h3>Second Brain</h3><p>Connect your local server.</p></a>
+    </div>
+    <div class="utility"><a href="library/?open=import" data-rf-launch="import"><span data-icon="upload"></span>Import RIS</a>
+      <a href="library/">Web library</a><a href="guide/#move">Move your library</a><a href="guide/#privacy">Privacy</a></div>
+  </div>
+</section>
+<section id="citations" class="wrap citations">
+  <div class="row heading"><h2>Citation builder</h2><button class="text" id="example">Use an example</button></div>
+  <div class="builder">
+    <form id="reference">
+      <label class="wide">Title<input name="title" maxlength="240" required placeholder="Title of the publication"></label>
+      <label class="wide">Authors<input name="authors" maxlength="2000" placeholder="First Last; First Last"></label>
+      <label>Source type<select name="type"><option>Paper</option><option>Article</option><option>Book</option><option>Website</option><option>Reference</option></select></label>
+      <label>Year<input name="year" maxlength="4" inputmode="numeric" placeholder="YYYY"></label>
+      <label class="wide">Journal or publisher<input name="venue" maxlength="300"></label>
+      <label class="wide">DOI or URL<input name="identifier" placeholder="10.… or https://…"></label>
+    </form>
+    <div class="output">
+      <div class="row"><label for="format">Citation preview</label><select id="format" aria-label="Citation style"><option>APA</option><option>MLA</option><option>Chicago</option><option>BibTeX</option><option>RIS</option></select></div>
+      <pre id="result" aria-live="polite"></pre>
+      <div class="buttons"><button class="btn primary" id="copy"><span data-icon="copy"></span>Copy citation</button><button class="btn" id="export"><span data-icon="download"></span>Download</button></div>
+      <p class="detail">Review the draft before submitting it. Use the library to add volume, issue, and page numbers or cite multiple sources.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="./"><img src="assets/mark.svg" width="32" height="32" alt="">ResearchFlow</a>
+<div class="links"><a href="guide/">User guide</a><a href="guide/#cloudflare">Cloudflare setup</a><a href="guide/#privacy">Privacy</a><a href="https://github.com/lknzmzd/LKNZMZD-RESEARCHFLOW">GitHub</a></div>
+<span>LKNZMZD · v1.1.0</span></div></footer>
+<dialog id="install" aria-labelledby="install-title">
+  <button id="close" aria-label="Close"><span data-icon="x"></span></button>
+  <h2 id="install-title">Install ResearchFlow</h2>
+  <ol><li>Extract the downloaded ZIP into a permanent folder.</li><li>Open <code>chrome://extensions</code> in desktop Chrome and enable <strong>Developer mode</strong>.</li>
+  <li>Choose <strong>Load unpacked</strong> and select the folder containing <code>manifest.json</code>.</li><li>Reload this website to use the extension buttons.</li></ol>
+  <div class="buttons"><button class="btn primary" id="copyurl">Copy Chrome address</button><a class="btn" href="guide/#install">View guide</a></div>
+</dialog>
+</body></html>

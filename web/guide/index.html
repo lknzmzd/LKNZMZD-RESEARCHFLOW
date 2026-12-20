@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResearchFlow guides · Installation, Second Brain and Cloudflare</title>
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../site.css"></head>
+<body><header><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mark.svg" width="40" height="40" alt="">ResearchFlow</a>
+<a class="btn outline" style="margin-left:auto" href="../library/" data-rf-launch="library">Open library</a>
+</div></header>
+<main class="wrap docs">
+<div class="docnav">
+<strong>ResearchFlow 1.1</strong>
+<a href="#install">Install on Chrome</a>
+<a href="#research">Collect and cite</a>
+<a href="#move">Move your library</a>
+<a href="#second-brain">Second Brain</a>
+<a href="#cloudflare">Cloudflare deployment</a>
+<a href="#domain">Custom domain</a>
+<a href="#verify">Check a deployment</a>
+<a href="#privacy">Privacy</a>
+</div>
+<article>
+<p class="eyebrow"><span></span>LKNZMZD · Documentation</p>
+<h1>ResearchFlow guides</h1>
+<p>Start with the <a href="../library/">web library</a> for manual entry, PDF attachments and citation exports. Install the Chrome extension to capture pages while browsing and send notes to Second Brain.</p>
+<section id="install"><h2>Install on desktop Chrome</h2>
+<p>If upgrading, first open your existing library and choose <strong>Settings → Export backup</strong>. Keep the downloaded file private.</p>
+<ol><li><a href="../downloads/ResearchFlow-Chrome.zip" download>Download the Chrome ZIP</a> and extract it to a permanent folder. To update an unpacked copy, use the same directory.</li>
+<li>Visit <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</li>
+<li>Choose <strong>Load unpacked</strong> and select the directory containing <code>manifest.json</code>. For an existing installation, use <strong>Reload</strong> on the extension card and review the new website access.</li>
+<li>Pin ResearchFlow. Reload the website. The label next to Quick actions changes to <strong>Chrome extension</strong> on the matching site.</li></ol>
+<p>Website actions now open the corresponding screen in the extension. You still choose what to save or send. Use the <strong>Website</strong> link in the extension sidebar to return here.</p>
+<div class="buttons"><a class="btn primary" href="../library/" data-rf-launch="library">Open library</a><a class="btn" href="../demo/">Try fictional examples</a></div>
+</section>
+<section id="research"><h2>Collect and cite</h2>
+<p>Select a passage, right-click and choose <strong>Save quotation to ResearchFlow</strong>. Check the title, URL, authors and date. Add a location and your annotation, choose a project and save. Matching URLs or DOIs attach new passages to the existing reference.</p>
+<p>Use <strong>Add source</strong> to enter missing details or attach a PDF of up to 15 MiB. For batch imports, choose a UTF-8 RIS file up to 5 MB. Check the duplicate count before importing. Separate multiple authors with semicolons. Use braces for an organization, such as <code>{Open Design Lab}</code>.</p>
+<p>In <strong>Bibliography</strong>, select the project and sources. Copy a plain-text APA, MLA or Chicago draft, or export BibTeX or RIS. Check spelling, dates, locators, typography and institutional rules against the originals. The home page citation builder is a scratchpad. Its contents are cleared on reload.</p>
+<div class="buttons"><a class="btn" href="../library/?open=add" data-rf-launch="add">Add a source</a><a class="btn" href="../library/?open=import" data-rf-launch="import">Import RIS</a><a class="btn" href="../library/?open=bib" data-rf-launch="bib">Bibliography</a></div>
+</section>
+<section id="move"><h2>Move your library</h2>
+<p>The web library, the extension and the fictional demo use separate databases. Each web address and browser profile also has separate storage. Use the <a href="../library/">direct web library link</a> even if the extension is installed.</p>
+<ol><li>In the original library, choose <strong>Settings → Export backup</strong>.</li><li>In the destination, choose <strong>Settings → Import backup</strong> and select that JSON file.</li><li>Check your sources and attachments before removing the old copy. The import skips duplicate references. It does not merge notes into a matching record.</li></ol>
+<p>Backups include local snapshots, annotations and PDF attachments. Tokens and remote note links are excluded. Review Second Brain for duplicates before sending a restored source.</p>
+</section>
+<section id="second-brain"><h2>Connect Second Brain</h2>
+<p>Start your existing <a href="https://github.com/lknzmzd/LKNZMZD-SECOND-BRAIN">Second Brain</a> server at <code>http://127.0.0.1:8081</code>. The <a href="https://github.com/lknzmzd/LKNZMZD-RESEARCHFLOW/blob/main/docs/SECOND-BRAIN.md">setup instructions</a> include Windows commands.</p>
+<ol><li>Install the extension from this site and reload. Open <strong>Second Brain</strong> in the extension.</li><li>Enter the local owner token in the extension and allow loopback access. The website has no token field. Keep this server private.</li><li>Open a source and choose <strong>Send to Second Brain</strong>. Check the preview and confirm <strong>Send note</strong>.</li></ol>
+<p>Later updates check the linked note for conflicts. Transfers include the citation, link, project, tags, favorite status, quotes, locations, personal notes and source identifier. PDFs and article snapshots stay local. Disconnect or close the tab to clear the token.</p>
+<div class="buttons"><a class="btn primary" href="#install" data-rf-launch="brain">Open extension setup</a><a class="btn" href="https://github.com/lknzmzd/LKNZMZD-RESEARCHFLOW/blob/main/docs/SECOND-BRAIN.md">Server instructions</a></div>
+</section>
+<section id="cloudflare"><h2>Deploy from GitHub to Cloudflare Pages</h2>
+<p>Use the Git integration for automatic deployments. The website is static. Cloudflare hosts the files and download package. Your research stays in your browser and your Second Brain server stays on your computer.</p>
+<ol><li>Open <a href="https://dash.cloudflare.com/">Cloudflare</a>. In <strong>Workers &amp; Pages</strong>, choose <strong>Create application</strong>, continue to <strong>Pages</strong> and choose <strong>Import an existing Git repository</strong>.</li>
+<li>Connect GitHub, granting access to the <a href="https://github.com/lknzmzd/LKNZMZD-RESEARCHFLOW">ResearchFlow repository</a>. Select that repository and begin setup.</li>
+<li>Use the values below and choose <strong>Save and Deploy</strong>.</li></ol>
+<dl>
+<dt>Project name</dt><dd><code>lknzmzd-researchflow</code> or an available name</dd>
+<dt>Repository</dt><dd>lknzmzd/LKNZMZD-RESEARCHFLOW</dd>
+<dt>Production branch</dt><dd><code>main</code></dd>
+<dt>Framework preset</dt><dd>None</dd>
+<dt>Root directory</dt><dd>Repository root (leave blank)</dd>
+<dt>Build command</dt><dd><code>python3 tools/build.py</code></dd>
+<dt>Output directory</dt><dd><code>dist/site</code></dd>
+<dt>Environment</dt><dd>No secrets. Optional <code>RESEARCHFLOW_ORIGIN</code> for a custom domain.</dd>
+</dl>
+<p>The build uses the stable project hostname from Cloudflare’s <code>CF_PAGES_URL</code>. Preview branches produce an installer for the production hostname. To override that hostname, set the exact public HTTPS origin as shown below. Never add a Second Brain token to Cloudflare or GitHub.</p>
+<h3>Direct upload for a separate project</h3>
+<p>For a one-time deployment, create a separate Direct Upload project. Set <code>RESEARCHFLOW_ORIGIN</code> to its actual HTTPS address before building locally. Run <code>python3 tools/build.py</code> and upload the generated Cloudflare ZIP, with <code>index.html</code> at its root. If you want GitHub deployments, choose Git integration at project creation. Direct Upload projects cannot be converted to Git integration.</p>
+<p><a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Cloudflare Git setup</a> · <a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Direct Upload guide</a> · <a href="https://developers.cloudflare.com/pages/configuration/build-configuration/">Build variables</a></p>
+</section>
+<section id="domain"><h2>Use a custom domain</h2>
+<p>A suggested address is <code>researchflow.lknzmzd.com</code>. First verify you control the domain and that no other service uses that hostname.</p>
+<ol><li>In the Pages project, open <strong>Custom domains → Set up a custom domain</strong>. Enter the hostname and complete Cloudflare’s DNS and certificate checks.</li><li>Set the production build variable <code>RESEARCHFLOW_ORIGIN</code> to the full active origin, for example <code>https://researchflow.lknzmzd.com</code>. Omit any path.</li><li>Redeploy. Download the newly built ZIP from that address, update the unpacked extension, and reload the page.</li></ol>
+<p>Each build restricts extension launch buttons to one origin. Moving domains requires a new package. Export your web library before moving. See <a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Cloudflare custom domains</a>.</p>
+</section>
+<section id="verify"><h2>Check a deployment</h2>
+<ul><li>Check the production deployment’s commit against the <a href="https://github.com/lknzmzd/LKNZMZD-RESEARCHFLOW/commits/main/">main branch</a>. Open the HTTPS address in a new tab.</li><li>Try the demo, create a test project in the web library and reload the page. Test the citation builder’s Copy and Download buttons.</li><li>Download the extension. Confirm the <code>homepage_url</code> in its manifest matches the live hostname. Install it and reload the home page. Test all four Quick actions.</li><li>Send a test note to a disposable local Second Brain workspace. The public website should never ask for your owner token.</li></ul>
+<h3>If a button opens the web library</h3>
+<p>Check the installation, allow the extension on the exact website, close any stale tabs and reload. If the domain changed, rebuild with the new origin. If the site shows a 404, verify the build output is <code>dist/site</code> and the production branch is <code>main</code>. For a broken release, roll back to the last successful production deployment and revert the faulty change in GitHub.</p>
+</section>
+<section id="privacy"><h2>Privacy and permissions</h2>
+<p>The site serves local assets and has no analytics or research upload endpoint. The web library uses IndexedDB on your device. The hosting provider receives ordinary requests for pages and downloads. External links open their own sites.</p>
+<p>On the configured website, a small extension script handles deliberate clicks on approved launch buttons. It opens predefined screens and never passes your research or token to the page. Other page capture requires the toolbar or context menu. The extension requests loopback permission only when you connect.</p>
+<p>Browser records and exported backups are unencrypted. Keep backups private, remove individual sources as needed, and export before clearing site data or removing the extension. Previously sent Second Brain notes remain separate.</p>
+<a href="https://github.com/lknzmzd/LKNZMZD-RESEARCHFLOW/blob/main/docs/PRIVACY.md">Extension permissions and privacy details</a>
+</section></article></main>
+<footer><div class="wrap row"><a href="../">ResearchFlow home</a><a href="https://github.com/lknzmzd/LKNZMZD-RESEARCHFLOW">GitHub</a><span>LKNZMZD · v1.1.0</span></div></footer>
+</body></html>
